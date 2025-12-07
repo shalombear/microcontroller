@@ -10,18 +10,6 @@ led0 = pout(15)
 trig = pout(2)
 echo = Pin(3, Pin.IN)
 
-motor1 = pout(9)
-motor2 = pout(8)
-motor3 = pout(7)
-motor4 = pout(6)
-
-halfstep = []
-for i in range(4):
-    halfstep.append(tuple(1 if i == j else 0 for j in range(4)))
-    halfstep.append(tuple(1 if i == j or i == (j-1)%4 else 0 for j in range(4)))
-    
-print(halfstep)
-
 led.on()
 start = time.ticks_ms()
 

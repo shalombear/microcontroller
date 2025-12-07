@@ -1,0 +1,33 @@
+import time
+
+from machine import Pin, time_pulse_us
+
+pout = lambda x: Pin(x, Pin.OUT)
+
+led = pout('LED')
+
+motor1 = pout(6)
+motor2 = pout(7)
+motor3 = pout(8)
+motor4 = pout(9)
+
+coils = (motor1, motor2, motor3, motor4)
+
+halfstep = []
+for i in range(4):
+    halfstep.append(tuple(1 if i == j else 0 for j in range(4)))
+    halfstep.append(tuple(1 if i == j or i == (j-1)%4 else 0 for j in range(4)))
+    
+apply_step = lambda pattern: [coil.value(level) for coil, level in zip(coils, pattern)]
+
+led.on()
+start = time.ticks_ms()
+
+while time.ticks_diff(time.ticks_ms(), start) < 60000:
+    apply_step(halfstep[i % 8])
+    time.sleep(0.001)
+    i += 1
+
+for coil in coils:
+    coil.value(0)
+led.off()
