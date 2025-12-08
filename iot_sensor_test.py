@@ -5,10 +5,11 @@ from machine import Pin, time_pulse_us
 pout = lambda x: Pin(x, Pin.OUT)
 
 led = pout('LED')
-led0 = pout(15)
+led_green = pout(0)
+led_red = pout(1)
 
-trig = pout(2)
-echo = Pin(3, Pin.IN)
+trig = pout(14)
+echo = Pin(15, Pin.IN)
 
 led.on()
 start = time.ticks_ms()
@@ -22,16 +23,16 @@ while time.ticks_diff(time.ticks_ms(), start) < 60000:
     
     duration = time_pulse_us(echo, 1, 30000)
     
-    if duration > 0:
-        distance = (duration * 0.0343) / 2
-        if distance < 4:
-            led0.on()
-        else:
-            led0.off()
-            
+    distance = (duration * 0.0343) / 2
+    if distance < 5:
+        led_red.on()
+        led_green.off()
     else:
-        led0.off()
+        led_red.off()
+        led_green.on()
         
-    time.sleep(0.05)
+    time.sleep(0.005)
 
+led_green.off()
+led_red.off()
 led.off()

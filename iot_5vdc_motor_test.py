@@ -1,15 +1,15 @@
 import time
 
-from machine import Pin, time_pulse_us
+from machine import Pin
 
 pout = lambda x: Pin(x, Pin.OUT)
 
 led = pout('LED')
 
-motor1 = pout(6)
-motor2 = pout(7)
-motor3 = pout(8)
-motor4 = pout(9)
+motor1 = pout(2)
+motor2 = pout(3)
+motor3 = pout(4)
+motor4 = pout(5)
 
 coils = (motor1, motor2, motor3, motor4)
 
