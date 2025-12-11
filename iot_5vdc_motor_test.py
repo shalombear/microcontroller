@@ -20,14 +20,17 @@ for i in range(4):
     
 apply_step = lambda pattern: [coil.value(level) for coil, level in zip(coils, pattern)]
 
-led.on()
-start = time.ticks_ms()
+try:
+    led.on()
+    start = time.ticks_ms()
+    i = 0
 
-while time.ticks_diff(time.ticks_ms(), start) < 60000:
-    apply_step(halfstep[i % 8])
-    time.sleep(0.001)
-    i += 1
+    while time.ticks_diff(time.ticks_ms(), start) < 60000:
+        apply_step(halfstep[i % 8])
+        time.sleep(0.001)
+        i += 1
 
-for coil in coils:
-    coil.value(0)
-led.off()
+finally:
+    for coil in coils:
+        coil.value(0)
+    led.off()

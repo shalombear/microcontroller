@@ -11,28 +11,29 @@ led_red = pout(1)
 trig = pout(14)
 echo = Pin(15, Pin.IN)
 
-led.on()
-start = time.ticks_ms()
+try:
+    led.on()
+    start = time.ticks_ms()
 
-while time.ticks_diff(time.ticks_ms(), start) < 60000:
-    trig.low()
-    time.sleep_us(2)
-    trig.high()
-    time.sleep_us(10)
-    trig.low()
-    
-    duration = time_pulse_us(echo, 1, 30000)
-    
-    distance = (duration * 0.0343) / 2
-    if distance < 5:
-        led_red.on()
-        led_green.off()
-    else:
-        led_red.off()
-        led_green.on()
+    while time.ticks_diff(time.ticks_ms(), start) < 60000:
+        trig.low()
+        time.sleep_us(2)
+        trig.high()
+        time.sleep_us(10)
+        trig.low()
         
-    time.sleep(0.005)
-
-led_green.off()
-led_red.off()
-led.off()
+        duration = time_pulse_us(echo, 1, 30000)
+        
+        distance = (duration * 0.0343) / 2
+        if distance < 5:
+            led_red.on()
+            led_green.off()
+        else:
+            led_red.off()
+            led_green.on()
+            
+        time.sleep(0.005)
+finally:
+    led_green.off()
+    led_red.off()
+    led.off()
