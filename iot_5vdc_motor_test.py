@@ -5,6 +5,7 @@ from machine import Pin
 pout = lambda x: Pin(x, Pin.OUT)
 
 led = pout('LED')
+led.on()
 
 motor1 = pout(2)
 motor2 = pout(3)
@@ -21,7 +22,6 @@ for i in range(4):
 apply_step = lambda pattern: [coil.value(level) for coil, level in zip(coils, pattern)]
 
 try:
-    led.on()
     start = time.ticks_ms()
     i = 0
 

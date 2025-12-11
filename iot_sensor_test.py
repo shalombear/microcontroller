@@ -5,6 +5,8 @@ from machine import Pin, time_pulse_us
 pout = lambda x: Pin(x, Pin.OUT)
 
 led = pout('LED')
+led.on()
+    
 led_green = pout(0)
 led_red = pout(1)
 
@@ -12,7 +14,6 @@ trig = pout(14)
 echo = Pin(15, Pin.IN)
 
 try:
-    led.on()
     start = time.ticks_ms()
 
     while time.ticks_diff(time.ticks_ms(), start) < 60000:

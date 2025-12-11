@@ -5,6 +5,7 @@ from machine import Pin, time_pulse_us
 pout = lambda x: Pin(x, Pin.OUT)
 
 led = pout('LED')
+led.on()
 
 led_green = pout(0)
 led_red = pout(1)
@@ -26,14 +27,15 @@ for i in range(4):
     
 apply_step = lambda pattern: [coil.value(level) for coil, level in zip(coils, pattern)]
 
-led.on()
-start = time.ticks_ms()
+try:
+    start = time.ticks_ms()
 
-while time.ticks_diff(time.ticks_ms(), start) < 60000:
-    apply_step(halfstep[i % 8])
-    time.sleep(0.001)
-    i += 1
+    while time.ticks_diff(time.ticks_ms(), start) < 60000:
+        apply_step(halfstep[i % 8])
+        time.sleep(0.001)
+        i += 1
 
-for coil in coils:
-    coil.value(0)
-led.off()
+finally:
+    for coil in coils:
+        coil.value(0)
+    led.off()
