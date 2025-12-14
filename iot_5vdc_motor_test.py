@@ -27,10 +27,9 @@ try:
 
     while time.ticks_diff(time.ticks_ms(), start) < 60000:
         apply_step(halfstep[i % 8])
-        time.sleep(0.001)
+        time.sleep(0.005)
         i += 1
 
 finally:
-    for coil in coils:
-        coil.value(0)
+    [c.value(0) for c in coils]
     led.off()

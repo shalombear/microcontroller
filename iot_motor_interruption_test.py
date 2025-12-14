@@ -27,15 +27,37 @@ for i in range(4):
     
 apply_step = lambda pattern: [coil.value(level) for coil, level in zip(coils, pattern)]
 
+def sense_distance_cm(cm):
+    trig.low()
+    time.sleep_us(2)
+    trig.high()
+    time.sleep_us(10)
+    trig.low()
+    
+    duration = time_pulse_us(echo, 1, 30000)
+    distance = (duration * 0.0343) / 2
+    
+    return distance
+
 try:
     start = time.ticks_ms()
+    i = 0
 
     while time.ticks_diff(time.ticks_ms(), start) < 60000:
-        apply_step(halfstep[i % 8])
-        time.sleep(0.001)
-        i += 1
+        d = sense_distance_cm(10)
+        if d > 5:
+            led_green.on()
+            led_red.off()
+            apply_step(halfstep[i % 8])
+            time.sleep(0.005)
+            i += 1
+        else:
+            led_green.off()
+            led_red.on()
 
 finally:
+    led_green.off()
     for coil in coils:
         coil.value(0)
+    led_red.off()
     led.off()
