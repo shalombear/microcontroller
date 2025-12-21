@@ -27,7 +27,7 @@ for i in range(4):
     
 apply_step = lambda pattern: [coil.value(level) for coil, level in zip(coils, pattern)]
 
-def sense_distance_cm(cm):
+def sense_distance_cm():
     trig.low()
     time.sleep_us(2)
     trig.high()
@@ -44,7 +44,7 @@ try:
     i = 0
 
     while time.ticks_diff(time.ticks_ms(), start) < 60000:
-        d = sense_distance_cm(10)
+        d = sense_distance_cm()
         if d > 5:
             led_green.on()
             led_red.off()
