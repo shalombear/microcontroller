@@ -1,5 +1,4 @@
 import time
-
 from machine import Pin, PWM
 
 led = Pin('LED', Pin.OUT)
