@@ -27,7 +27,7 @@ time.sleep(1)
 servo = PWM(Pin(0))
 servo.freq(50)
 
-
+angle_to_ns = lambda deg: SERVO_MIN_NS + int((max(0, min(180, deg) / 180)) * (SERVO_MAX_NS - SERVO_MIN_NS))
 
 try:
     servo.duty_ns(1_500_000)
