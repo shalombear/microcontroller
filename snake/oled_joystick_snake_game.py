@@ -1,7 +1,7 @@
 import random
-from time import sleep
-from machine import Pin, ADC, I2C
+from time import sleep, ticks_ms, ticks_diff
 import ssd1306
+from machine import Pin, ADC, I2C
 
 # joystick
 x = ADC(27)
@@ -28,7 +28,6 @@ def generate_food(snake):
         fy = random.randrange(ROWS)
         if (fx, fy) not in snake:
             return fx, fy
-            
 
 cx = COLS // 2
 cy = ROWS // 2
@@ -38,9 +37,34 @@ dx, dy = 1, 0
 
 fx, fy = generate_food(snake)
 
+state = "ready"
+previous_sw = sw.value()
+last_move = ticks_ms()
+
 while 0 <= cx < COLS and 0 <= cy < ROWS:
     xv = x.read_u16()
     yv = y.read_u16()
+    
+    current_sw = sw.value()
+    pressed = previous_sw == 1 and current_sw == 0
+    previous_sw = current_sw
+    
+    if pressed:
+        if state == "ready":
+            state = "running"
+        if state == "running":
+            state = "paused"
+        if state == "paused":
+            state = "running"
+    if state != "running":
+        sleep(.02)
+        continue
+    now = ticks_ms()
+    if ticks_diff(now, last_move) < sleep_time * 1000:
+        sleep(0.02)
+        continue
+    
+    last_move = now
     
     ax = xv - 33432
     ay = yv - 32279
@@ -59,14 +83,7 @@ while 0 <= cx < COLS and 0 <= cy < ROWS:
     cx += dx
     cy += dy
     
-    oled.fill(0)
-    for sx, sy in snake:
-        oled.fill_rect(sx * CELL, sy * CELL, CELL, CELL, 1)
-    oled.rect(fx * CELL, fy * CELL, CELL, CELL,1)
-    oled.show()
-    
-    sleep(sleep_time)
-    if not (0 <= cx < COLS and 0 <= cy <= ROWS):
+    if not (0 <= cx < COLS and 0 <= cy < ROWS):
         break
     if (cx, cy) in snake[:-1]:
         break
@@ -76,6 +93,14 @@ while 0 <= cx < COLS and 0 <= cy < ROWS:
         sleep_time *= .9
     else:
         snake.pop()
+    
+    oled.fill(0)
+    for sx, sy in snake:
+        oled.fill_rect(sx * CELL, sy * CELL, CELL, CELL, 1)
+    oled.rect(fx * CELL, fy * CELL, CELL, CELL,1)
+    oled.show()
+    
+    sleep(sleep_time)
     
 oled.fill(0)
 oled.show()
